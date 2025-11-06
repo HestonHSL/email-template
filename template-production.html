@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Production Started - ProtoTi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px 20px 0 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .order-number {
+            color: #38761d;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .message {
+            color: #878787;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .button-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background-color: #0060fe;
+            color: #ffffff;
+            padding: 5px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #d4d4d4;
+            margin: 20px 0;
+        }
+
+        .product-item {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .product-left {
+            display: table-cell;
+            width: 35%;
+            vertical-align: top;
+            padding-right: 20px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .product-file {
+            font-size: 14px;
+            color: #3b7ddd;
+            text-decoration: none;
+            margin-bottom: 5px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .product-size {
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .product-center {
+            display: table-cell;
+            vertical-align: top;
+            width: 45%;
+        }
+
+        .product-specs {
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        .product-right {
+            display: table-cell;
+            vertical-align: top;
+            text-align: right;
+            width: 20%;
+        }
+
+        .product-quantity {
+            font-size: 14px;
+            color: #333333;
+            font-weight: 600;
+        }
+
+        .part-note {
+            font-size: 12px;
+            color: #333333;
+            margin: 15px 0;
+        }
+
+        .part-note strong {
+            font-weight: 600;
+        }
+
+        .order-note {
+            font-size: 12px;
+            color: #000000;
+            margin: 20px 0;
+        }
+
+        .order-note strong {
+            font-weight: 600;
+        }
+
+        .steps-title {
+            text-align: center;
+            color: #38761d;
+            font-size: 22px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .steps-container {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            display: table-cell;
+            width: 33.33%;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .step-label {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .step-icon {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .step-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .step.completed .step-label,
+        .step.completed .step-title {
+            color: #38761d;
+        }
+
+        .step.active .step-label,
+        .step.active .step-title {
+            color: #38761d;
+        }
+
+        .step.inactive .step-label,
+        .step.inactive .step-title {
+            color: #999999;
+        }
+
+        .footer {
+            background-color: #0060fe;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 30px;
+            margin: 15px -20px 0 -20px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .footer-bottom a {
+            color: #333333;
+        }
+
+        /* 手机端媒体查询 */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px 0 15px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .order-number {
+                font-size: 14px;
+            }
+
+            .title {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .message {
+                font-size: 14px;
+            }
+
+            .view-button {
+                font-size: 16px;
+            }
+
+            .product-item {
+                display: block;
+            }
+
+            .product-left,
+            .product-center,
+            .product-right {
+                display: block;
+                width: 65%;
+                margin: 0 auto 10px auto;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .product-file {
+                display: block;
+            }
+
+            .product-right {
+                text-align: center;
+            }
+
+            .part-note,
+            .order-note {
+                text-align: left;
+            }
+
+            .steps-container {
+                display: block;
+            }
+
+            .step {
+                display: block;
+                width: 100%;
+                padding: 15px 0;
+                margin-bottom: 10px;
+            }
+
+            .step:last-child {
+                margin-bottom: 0;
+            }
+
+            .steps-title {
+                font-size: 18px;
+            }
+
+            .footer {
+                margin: 15px -15px 0 -15px;
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-bottom {
+                padding: 15px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo -->
+    <div class="logo">
+        <img src="ProtoTi-Logo+text-line.png" alt="PROTOTI">
+    </div>
+
+    <div class="container">
+        <!-- Order Number -->
+        <div class="order-number">
+            Order NO.: #订单号 (#日期) PO-123456 (2025/10/15)
+        </div>
+
+        <!-- Title -->
+        <h1 class="title">Order Production Started</h1>
+
+        <!-- Messages -->
+        <p class="message">Estimated Production Completion: #交期 2025/10/23.</p>
+        <p class="message">We'll notify you once your order is shipped!</p>
+
+        <!-- View Button -->
+        <div class="button-wrapper">
+            <a href="#" class="view-button">View this order</a>
+        </div>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Product Item 1 -->
+        <div class="product-item">
+            <div class="product-left">
+                <div class="product-name">#文件名 carb trumpet 3C</div>
+                <a href="#" class="product-file">2193849.stl</a>
+                <div class="product-size">#尺寸 20.53 x 10.00 x 10.00 mm</div>
+            </div>
+            <div class="product-center">
+                <div class="product-specs">
+                    #工艺 3D Printing<br>
+                    #材料名 Stainless Steel 316L-$$$<br>
+                    #颜色 Metallic Gray<br>
+                    #后处理 Sandblasted/Matte
+                </div>
+            </div>
+            <div class="product-right">
+                <div class="product-quantity">#数量x 5 pcs</div>
+            </div>
+        </div>
+
+        <!-- Part Note -->
+        <div class="part-note">
+            <strong>Part Note:</strong> #零件备注（如有则展示，无则删除这行）
+        </div>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Product Item 2 -->
+        <div class="product-item">
+            <div class="product-left">
+                <div class="product-name">#文件名 carb trumpet 3C</div>
+                <a href="#" class="product-file">2193849.stl</a>
+                <div class="product-size">#尺寸 20.53 x 10.00 x 10.00 mm</div>
+            </div>
+            <div class="product-center">
+                <div class="product-specs">
+                    #工艺 3D Printing<br>
+                    #材料名 Stainless Steel 316L-$$$<br>
+                    #颜色 Metallic Gray<br>
+                    #后处理 Sandblasted/Matte
+                </div>
+            </div>
+            <div class="product-right">
+                <div class="product-quantity">#数量x 5 pcs</div>
+            </div>
+        </div>
+
+        <!-- Part Note -->
+        <div class="part-note">
+            <strong>Part Note:</strong> #零件备注（如有则展示，无则删除这行）
+        </div>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Order Note -->
+        <div class="order-note">
+            <strong>Order Note:</strong> #订单备注（如有则展示，无则删除这行）
+        </div>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Steps Section -->
+        <h2 class="steps-title">Get your order done in 3 simple steps</h2>
+
+        <div class="steps-container">
+            <div class="step completed">
+                <div class="step-label">Step 1:</div>
+                <div class="step-icon">✅</div>
+                <div class="step-title">Order confirmation</div>
+            </div>
+            <div class="step active">
+                <div class="step-label">Step 2:</div>
+                <div class="step-icon">🏭</div>
+                <div class="step-title">Production started</div>
+            </div>
+            <div class="step inactive">
+                <div class="step-label">Step 3:</div>
+                <div class="step-icon">✈️</div>
+                <div class="step-title">Order Shipped</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Got a question? Email us at <a href="mailto:hello@prototi.com">hello@prototi.com</a> or text us at WhatsApp
+            <a href="https://wa.me/8618126397112">+8618126397112</a>.
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <a href="https://app.prototi.com">ProtoTi</a> – 3D Printing | CNC Machining | Vacuum Casting | Sheet Metal |
+        On-Demand Fabrication | One-Stop Manufacturing Service
+    </div>
+</body>
+
+</html>
