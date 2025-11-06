@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ProtoTi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px 20px 0 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .info-text {
+            color: #878787;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .info-text a {
+            color: #3b7ddd;
+            text-decoration: none;
+        }
+
+        .paragraph {
+            color: #878787;
+            font-size: 18px;
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .button-wrapper {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .quote-button {
+            display: inline-block;
+            background-color: #0060fe;
+            color: #ffffff;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .how-it-works {
+            text-align: center;
+            color: #38761d;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 30px 0 25px 0;
+        }
+
+        .steps-container {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: table-cell;
+            width: 33.33%;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .step-label {
+            color: #38761d;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .step-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            color: #38761d;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background-color: #0060fe;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 30px;
+            margin: 15px -20px 0 -20px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .footer-bottom a {
+            color: #333333;
+        }
+
+        /* 手机端媒体查询 */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px 0 15px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .title {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .info-text,
+            .paragraph {
+                font-size: 14px;
+            }
+
+            .quote-button {
+                font-size: 16px;
+                padding: 8px 30px;
+            }
+
+            .how-it-works {
+                font-size: 22px;
+                margin: 25px 0 20px 0;
+            }
+
+            .steps-container {
+                display: block;
+            }
+
+            .step {
+                display: block;
+                width: 100%;
+                padding: 15px 0;
+                margin-bottom: 10px;
+            }
+
+            .step:last-child {
+                margin-bottom: 0;
+            }
+
+            .step-icon {
+                font-size: 28px;
+            }
+
+            .step-title {
+                font-size: 14px;
+            }
+
+            .footer {
+                margin: 15px -15px 0 -15px;
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-bottom {
+                padding: 15px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo -->
+    <div class="logo">
+        <img src="ProtoTi-Logo+text-line.png" alt="PROTOTI">
+    </div>
+
+    <div class="container">
+        <!-- Title -->
+        <h1 class="title">Welcome to ProtoTi</h1>
+
+        <!-- Subtitle -->
+        <h2 class="subtitle">Your 3D Printing & CNC Projects Start Here</h2>
+
+        <!-- User Info -->
+        <p class="info-text">
+            Your username is: #用户名 <a href="#">abckddadlkj.tom</a>
+        </p>
+
+        <p class="info-text">
+            Your Email is: #邮箱 <a href="mailto:kkjill@gmail.com">kkjill@gmail.com</a>
+        </p>
+
+        <p class="info-text">
+            You can access your account area to view orders, change your password, and more at: <a
+                href="https://app.prototi.com/user/dashboard" target="_blank">https://app.prototi.com/user/dashboard</a>
+        </p>
+
+        <!-- Welcome Message -->
+        <p class="paragraph">
+            We're excited to help you bring your ideas to life with our professional 3D printing & CNC machining
+            services.
+        </p>
+
+        <!-- Get Quote Button -->
+        <div class="button-wrapper">
+            <a href="https://app.prototi.com" class="quote-button" target="_blank">Get Instant Quote</a>
+        </div>
+
+        <!-- How it works -->
+        <h2 class="how-it-works">How it works</h2>
+
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-label">Step 1:</div>
+                <div class="step-icon">📤</div>
+                <div class="step-title">3D Model Upload</div>
+            </div>
+            <div class="step">
+                <div class="step-label">Step 2:</div>
+                <div class="step-icon">⚙️</div>
+                <div class="step-title">Select Material</div>
+            </div>
+            <div class="step">
+                <div class="step-label">Step 3:</div>
+                <div class="step-icon">✈️</div>
+                <div class="step-title">Receive Order</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Got a question? Email us at <a href="mailto:hello@prototi.com">hello@prototi.com</a> or text us at WhatsApp
+            <a href="https://wa.me/8618126397112">+8618126397112</a>.
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <a href="https://app.prototi.com">ProtoTi</a> – 3D Printing | CNC Machining | Vacuum Casting | Sheet Metal |
+        On-Demand Fabrication | One-Stop Manufacturing Service
+    </div>
+</body>
+
+</html>
