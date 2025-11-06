@@ -1,0 +1,481 @@
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Shipped - ProtoTi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px 20px 0 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .order-number {
+            color: #38761d;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .greeting {
+            color: #878787;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .message {
+            color: #878787;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .info-table {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .info-table td {
+            text-align: center;
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #000000;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: #333333;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .tracking-link {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .tracking-link a {
+            color: #3b7ddd;
+            text-decoration: none;
+        }
+
+        .track-button {
+            display: inline-block;
+            background-color: #0060fe;
+            color: #ffffff;
+            padding: 5px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #cccccc;
+        }
+
+        .shipping-table {
+            width: 100%;
+        }
+
+        .shipping-table th {
+            font-weight: 600;
+            font-size: 15px;
+            color: #000000;
+            text-align: center;
+            padding: 12px 15px;
+            width: 50%;
+        }
+
+        .shipping-table td {
+            padding: 12px 15px;
+            color: #333333;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .shipping-table a {
+            color: #3b7ddd;
+            text-decoration: none;
+        }
+
+        .address-section {
+            display: table;
+            width: 100%;
+        }
+
+        .address-column {
+            display: table-cell;
+            width: 50%;
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .address-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #000000;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .address-content {
+            color: #333333;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .steps-title {
+            text-align: center;
+            color: #38761d;
+            font-size: 22px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .steps-container {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            display: table-cell;
+            width: 33.33%;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .step-label {
+            color: #38761d;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .step-icon {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .step-title {
+            color: #38761d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background-color: #0060fe;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 30px;
+            margin: 15px -20px 0 -20px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .footer-bottom a {
+            color: #333333;
+        }
+
+        /* 手机端媒体查询 */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px 0 15px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .order-number {
+                font-size: 14px;
+            }
+
+            .title {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .greeting,
+            .message {
+                font-size: 14px;
+            }
+
+            /* 运输信息表格 - 3列改为1列 */
+            .info-table,
+            .info-table tbody,
+            .info-table tr {
+                display: block;
+                width: 100%;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            /* Shipping List表格 - 2列改为1列 */
+            .shipping-table,
+            .shipping-table thead,
+            .shipping-table tbody,
+            .shipping-table tr {
+                display: block;
+                width: 100%;
+            }
+
+            .shipping-table th,
+            .shipping-table td {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 8px 10px;
+            }
+
+
+            /* 地址部分 - 2列改为1列 */
+            .address-section {
+                display: block;
+            }
+
+            .address-column {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+                margin-bottom: 15px;
+            }
+
+            /* 步骤部分 - 3列改为1列 */
+            .steps-container {
+                display: block;
+            }
+
+            .step {
+                display: block;
+                width: 100%;
+                padding: 15px 0;
+                margin-bottom: 10px;
+            }
+
+            .step:last-child {
+                margin-bottom: 0;
+            }
+
+            .steps-title {
+                font-size: 18px;
+            }
+
+            /* 按钮 */
+            .track-button {
+                font-size: 16px;
+            }
+
+            /* Footer */
+            .footer {
+                margin: 15px -15px 0 -15px;
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-bottom {
+                padding: 15px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo -->
+    <div class="logo">
+        <img src="ProtoTi-Logo+text-line.png" alt="PROTOTI">
+    </div>
+
+    <div class="container">
+        <!-- Order Number -->
+        <div class="order-number">
+            Order NO.: #订单号 (#日期) PO-123456 (2025/10/15)
+        </div>
+
+        <!-- Title -->
+        <h1 class="title">Order Shipped</h1>
+
+        <!-- Greeting -->
+        <p class="greeting">Dear customer,</p>
+        <p class="message">Your order has been shipped on #发货日期 (2025/11/01).</p>
+
+        <!-- Shipping Info Table -->
+        <table class="info-table">
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="info-label">Carrier</div>
+                        <div class="info-value">#运输商 DHL</div>
+                    </td>
+                    <td>
+                        <div class="info-label">Tracking No.</div>
+                        <div class="info-value">#运单号 4569879654dadd</div>
+                    </td>
+                    <td>
+                        <div class="info-label">Est. Delivery</div>
+                        <div class="info-value">#运输时间 2-3 business<br>days</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Tracking Link -->
+        <div class="tracking-link">
+            <strong>Tracking Link:</strong> <a href="https://69878946156131.3_6546546546.54654">#跟踪链接
+                https://69878946156131.3_6546546546.54654</a>
+        </div>
+
+        <!-- Track Button -->
+        <a href="#" class="track-button">Track Here</a>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Shipping List -->
+        <table class="shipping-table">
+            <thead>
+                <tr>
+                    <th>Shipping List</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#文件名 carb trumpet 3C <a href="#">2193849.stl</a></td>
+                    <td>#数量x 5 pcs</td>
+                </tr>
+                <tr>
+                    <td>#文件名 carb trumpet 3C <a href="#">2193849.stl</a></td>
+                    <td>#数量x 5 pcs</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Address Section -->
+        <div class="address-section">
+            <div class="address-column">
+                <div class="address-title">Shipping address:</div>
+                <div class="address-content">
+                    #名 #姓<br>
+                    #公司(如有), #税号(如有)<br>
+                    #电话, #邮箱<br>
+                    #地址1, #地址2,<br>
+                    #城市, #省份, #邮编, #国家
+                </div>
+            </div>
+            <div class="address-column">
+                <div class="address-title">Billing address: （如有则展示，无则删这项）</div>
+                <div class="address-content">
+                    #名 #姓<br>
+                    #公司(如有), #税号(如有)<br>
+                    #电话, #邮箱<br>
+                    #地址1, #地址2,<br>
+                    #城市, #省份, #邮编, #国家
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <hr class="divider">
+
+        <!-- Steps Section -->
+        <h2 class="steps-title">Get your order done in 3 simple steps</h2>
+
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-label">Step 1:</div>
+                <div class="step-icon">✅</div>
+                <div class="step-title">Order confirmation</div>
+            </div>
+            <div class="step">
+                <div class="step-label">Step 2:</div>
+                <div class="step-icon">🏭</div>
+                <div class="step-title">Production started</div>
+            </div>
+            <div class="step">
+                <div class="step-label">Step 3:</div>
+                <div class="step-icon">✈️</div>
+                <div class="step-title">Order Shipped</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Got a question? Email us at <a href="mailto:hello@prototi.com">hello@prototi.com</a> or text us at WhatsApp
+            <a href="https://wa.me/8618126397112">+8618126397112</a>.
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <a href="https://app.prototi.com">ProtoTi</a> – 3D Printing | CNC Machining | Vacuum Casting | Sheet Metal |
+        On-Demand Fabrication | One-Stop Manufacturing Service
+    </div>
+</body>
+
+</html>
