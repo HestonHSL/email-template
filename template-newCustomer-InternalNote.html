@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Customer Registration - ProtoTi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px 20px 0 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .alert-text {
+            color: #878787;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .info-row {
+            color: #878787;
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .info-label {
+            color: #878787;
+        }
+
+        .info-value {
+            color: #3b7ddd;
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        .info-value:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background-color: #0060fe;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 30px;
+            margin: 30px -20px 0 -20px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .footer-bottom a {
+            color: #333333;
+        }
+
+        /* 手机端媒体查询 */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px 0 15px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .alert-text,
+            .info-row {
+                font-size: 14px;
+            }
+
+            .footer {
+                margin: 30px -15px 0 -15px;
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-bottom {
+                padding: 15px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Alert Message -->
+        <p class="alert-text">
+            你有新的注册客户，请注意跟进。
+        </p>
+
+        <!-- Customer Info -->
+        <div class="info-row">
+            <span class="info-label">用户名：</span>
+            <a href="#" class="info-value">#用户名 abckddadlkj.tom</a>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">邮箱：</span>
+            <a href="mailto:#邮箱 kkjill@gmail.com" class="info-value">#邮箱 kkjill@gmail.com</a>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">注册时间：</span>
+            <span class="info-label">#时间 2025/11/02 18:00:00</span>
+        </div>
+    </div>
+</body>
+
+</html>
