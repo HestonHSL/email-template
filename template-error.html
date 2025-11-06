@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Failed - ProtoTi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px 20px 0 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .order-number {
+            color: #38761d;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .greeting {
+            color: #333333;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .paragraph {
+            color: #333333;
+            font-size: 12px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            color: #333333;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .action-list {
+            margin-bottom: 20px;
+            margin-left: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .action-list li {
+            color: #333333;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .action-list li strong {
+            font-weight: 600;
+        }
+
+        .action-list li a {
+            color: #3b7ddd;
+            text-decoration: none;
+        }
+
+        .causes-intro {
+            color: #333333;
+            font-size: 12px;
+        }
+
+        .causes-list {
+            margin-bottom: 20px;
+            margin-left: 0;
+            padding-left: 20px;
+            list-style: disc;
+        }
+
+        .causes-list li {
+            color: #333333;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .signature {
+            color: #000000;
+            font-size: 12px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .signature-name {
+            font-weight: 600;
+        }
+
+        .button-wrapper {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .view-button {
+            display: inline-block;
+            background-color: #0060fe;
+            color: #ffffff;
+            padding: 5px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .order-total {
+            color: #000000;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 600;
+            margin: 25px 0 20px 0;
+        }
+
+        .footer {
+            background-color: #0060fe;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 30px;
+            margin: 15px -20px 0 -20px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .footer-bottom a {
+            color: #333333;
+            text-decoration: none;
+        }
+
+        /* 手机端媒体查询 */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px 0 15px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .order-number {
+                font-size: 14px;
+            }
+
+            .title {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .greeting,
+            .paragraph,
+            .section-title,
+            .action-list li,
+            .causes-intro,
+            .causes-list li,
+            .signature {
+                font-size: 11px;
+            }
+
+            .order-total {
+                font-size: 18px;
+            }
+
+            .view-button {
+                font-size: 16px;
+            }
+
+            .footer {
+                margin: 15px -15px 0 -15px;
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+
+            .footer-bottom {
+                padding: 15px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo -->
+    <div class="logo">
+        <img src="ProtoTi-Logo+text-line.png" alt="PROTOTI">
+    </div>
+
+    <div class="container">
+        <!-- Order Number -->
+        <div class="order-number">
+            Order NO.: #订单号 (#日期) PO-123456 (2025/10/15)
+        </div>
+
+        <!-- Title -->
+        <h1 class="title">Order Failed</h1>
+
+        <!-- Greeting -->
+        <p class="greeting">Dear customer,</p>
+
+        <!-- Message -->
+        <p class="paragraph">
+            We wanted to let you know that your recent payment attempt was unsuccessful.
+        </p>
+
+        <!-- What to do next -->
+        <h2 class="section-title"><strong>What to do next:</strong></h2>
+
+        <ul class="action-list">
+            <li><strong>Double-check your payment details</strong> for any typos or expiration dates</li>
+            <li><strong>Try your payment again</strong> after 1 hour (some banks require processing time)</li>
+            <li><strong>Contact our support team</strong> at <a href="mailto:hello@prototi.com">hello@prototi.com</a> or
+                <a href="https://wa.me/8618126397112">+8618126397112</a> if issues persist
+            </li>
+        </ul>
+
+        <!-- Common causes -->
+        <p class="causes-intro">Common causes might include:</p>
+        <ul class="causes-list">
+            <li>Insufficient funds</li>
+            <li>Bank authorization requirements</li>
+            <li>Temporary payment gateway issues</li>
+        </ul>
+
+        <!-- Appreciation -->
+        <p class="paragraph">
+            We appreciate your patience and are here to help resolve this quickly.
+        </p>
+
+        <p class="paragraph">
+            Thank you for choosing ProtoTi.
+        </p>
+
+        <!-- Signature -->
+        <div class="signature">
+            Best regards,<br>
+            <span class="signature-name">ProtoTi</span>
+        </div>
+
+        <!-- View Button -->
+        <div class="button-wrapper">
+            <a href="#" class="view-button">View this order</a>
+        </div>
+
+        <!-- Order Total -->
+        <div class="order-total">
+            <strong>Order Total: #总和 $540.00</strong>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Got a question? Email us at <a href="mailto:hello@prototi.com">hello@prototi.com</a> or text us at WhatsApp
+            <a href="https://wa.me/8618126397112">+8618126397112</a>.
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <a href="https://app.prototi.com">ProtoTi</a> – 3D Printing | CNC Machining | Vacuum Casting | Sheet Metal |
+        On-Demand Fabrication | One-Stop Manufacturing Service
+    </div>
+</body>
+
+</html>
